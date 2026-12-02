@@ -99,9 +99,9 @@ If you do not use the RFS Dataverse template, the dataverse platform may default
 <details>
 <summary>If I submit to the RFS Dataverse, does my material become immediately **public**?</summary>
 
-No. Replication packages are published **only after approval** by the data editors.
+No. Replication packages are published **only after approval** by the data editors **and online publication of the article**.
 
-During verification, you may update your materials. The final, approved version will be made public once the process is complete.
+During verification, you may update your materials. The final, approved version will be made public once the article is published online and its DOI is available, so that the replication package can link to the published article.
 
 </details>
 
