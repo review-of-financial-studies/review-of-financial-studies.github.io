@@ -9,7 +9,7 @@ This page walks you through uploading your replication package to the [RFS Datav
 
 The RFS Dataverse is the official archive for replication materials accompanying papers published in the *Review of Financial Studies*. A few practical advantages worth knowing up front:
 
-- **Privacy during review.** Your materials remain private (visible only to the authors and the Data Editors) until the Data Editor process is complete and the dataset is explicitly published.
+- **Privacy during review.** Your materials remain private (visible only to the authors and the Data Editors) until the Data Editor process is complete, the article is published online, and the dataset is explicitly published.
 - **Persistent versioning.** Once a replication package is published, any subsequent updates create new versions while older versions remain online. This protects the integrity of the published record and gives readers a stable target to cite.
 - **DOI and citation.** Each dataset receives a permanent DOI that can be cited alongside the paper.
 - **Direct support from the RFS Data Editors.** Materials submitted to the RFS Dataverse can be reviewed and assisted directly by our team.
@@ -60,7 +60,7 @@ For the **Related Publication** / citation field, simply enter:
 
 > Forthcoming, Review of Financial Studies.
 
-Once the paper appears online, the RFS admins will update the citation to include the full reference and a link to the published article. You do not need to revisit this field yourself.
+Once the paper appears online and its DOI is available, the DE will update the citation to include the full reference and a link to the published article before releasing the dataset. You do not need to revisit this field yourself.
 
 ![Update the citation of the dataset](assets/img/dataverse-citation.png)
 
@@ -85,7 +85,7 @@ After clicking **Save Dataset**, you will be taken to the dataset landing page, 
 When everything looks right, click **Submit for Review** (the button may also appear as **Publish**, depending on your permissions). The Data Editors receive an automatic notification and will follow up with you shortly.
 
 ::: {.callout-note}
-**Submitting for review is not the same as publishing the dataset.** Your materials remain private until the Data Editor process is complete. Public release happens only after we confirm that the package complies with the [Code and Data Sharing Policy](https://sfs.org/review-of-financial-studies/code-sharing-policy/). If your materials are immediately publicly accessible, then you have not selected the RFS Dataverse as the host (see step 2). 
+**Submitting for review is not the same as publishing the dataset.** Your materials remain private until the Data Editor process is complete and the article is published online. Public release happens only after we confirm that the package complies with the [Code and Data Sharing Policy](https://sfs.org/review-of-financial-studies/code-sharing-policy/) and the article's DOI is available. If your materials are immediately publicly accessible, then you have not selected the RFS Dataverse as the host (see step 2). 
 :::
 
 ![Submit your replication materials for review](assets/img/dataverse-submit.png)
