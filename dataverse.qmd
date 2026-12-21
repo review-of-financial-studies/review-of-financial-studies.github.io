@@ -68,7 +68,8 @@ Once the paper appears online and its DOI is available, the DE will update the c
 
 You can upload files via drag-and-drop or by clicking **Select Files to Add**. A few practical recommendations:
 
-- **Single archive vs. individual files.** Many authors upload one ZIP archive containing the full replication package; uploading files individually is also fine. A single archive is often easier to navigate during review, especially for packages with many small files.
+- **Keep the README at the root.** Upload the [`README`](readme.qmd) as a separate file in the root directory of the dataset, not inside an archive. Replicators can then read the key documentation directly, without first downloading several hundred megabytes or a few gigabytes.
+- **Single archive vs. individual files.** All other folders may be uploaded as a single ZIP archive, as multiple archives (e.g., one per top-level folder), or as individual files. Archives are often easier to navigate during review, especially for packages with many small files.
 - **Use ZIP, not RAR.** RAR is not natively supported across all operating systems and complicates the life of the Data Editors and replicators.
 - **File-size limits.** If you hit the per-file size limit, please contact the Data Editors before splitting files arbitrarily. Large datasets can usually be reduced significantly by:
   - converting inefficient formats such as CSV to a columnar format such as Parquet;
