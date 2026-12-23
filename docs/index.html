@@ -177,7 +177,7 @@ ul.task-list li input[type="checkbox"] {
 <p>The diagram below illustrates how <span style="color:#a07000;font-weight:600;">authors (yellow)</span>, <span style="color:#1b3f66;font-weight:600;">editors (blue)</span>, and <span style="color:#2d6a2d;font-weight:600;">data editors (DE, green)</span> interact throughout the editorial process.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="assets/img/process.svg" class="lightbox" title="" data-gallery="quarto-lightbox-gallery-1"><img src="assets/img/process.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="RFS Data Editor process diagram with four phases — Preparation, Review, Verification, and Release — and steps color-coded by responsibility (editor in blue, data editor in green, author in yellow)."></a></p>
+<p><a href="assets/img/process.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title=""><img src="assets/img/process.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="RFS Data Editor process diagram with four phases — Preparation, Review, Verification, and Release — and steps color-coded by responsibility (editor in blue, data editor in green, author in yellow)."></a></p>
 </figure>
 </div>
 <p>The data editor process unfolds in four phases following conditional acceptance.</p>
@@ -192,17 +192,21 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="start-from-a-project-template">Start From a Project Template</h3>
 <p>The fastest way to produce a compliant replication package and to avoid the most common issues is to start from one of the project templates we maintain. Each template encodes the recommended practices for its language.</p>
 <div class="grid">
-<section id="stata-template" class="level4 g-col-12 g-col-md-4">
+<section id="stata-template" class="level4 g-col-12 g-col-md-6 g-col-lg-3">
 <h4 class="anchored" data-anchor-id="stata-template"><a href="https://github.com/review-of-financial-studies/template-stata">Stata Template</a></h4>
 <p>Project layout, <code>setup.do</code> for environment and <code>ado</code> packages, relative forward-slash paths, and a runnable <code>main.do</code>.</p>
 </section>
-<section id="python-template" class="level4 g-col-12 g-col-md-4">
+<section id="python-template" class="level4 g-col-12 g-col-md-6 g-col-lg-3">
 <h4 class="anchored" data-anchor-id="python-template"><a href="https://github.com/review-of-financial-studies/template-python">Python Template</a></h4>
 <p><code>uv</code>-based cross-platform lockfile, project-root execution via <code>uv run</code>, and <code>pathlib</code>-friendly relative paths.</p>
 </section>
-<section id="r-template" class="level4 g-col-12 g-col-md-4">
+<section id="r-template" class="level4 g-col-12 g-col-md-6 g-col-lg-3">
 <h4 class="anchored" data-anchor-id="r-template"><a href="https://github.com/review-of-financial-studies/template-r">R Template</a></h4>
-<p><code>renv.lock</code> for environment restoration, a project-root workflow (no <code>setwd()</code>), and consistent relative paths.</p>
+<p><code>uvr</code>-based lockfile for environment restoration, a project-root workflow (no <code>setwd()</code>), and consistent relative paths.</p>
+</section>
+<section id="julia-template" class="level4 g-col-12 g-col-md-6 g-col-lg-3">
+<h4 class="anchored" data-anchor-id="julia-template"><a href="https://github.com/review-of-financial-studies/template-julia">Julia Template</a></h4>
+<p><code>Project.toml</code> and <code>Manifest.toml</code> via <code>Pkg</code>, project-root execution via <code>julia --project=.</code>, and <code>joinpath()</code>-friendly relative paths.</p>
 </section>
 </div>
 </section>
@@ -213,10 +217,11 @@ ul.task-list li input[type="checkbox"] {
 <div class="table-scroll">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 14%">
-<col style="width: 28%">
-<col style="width: 28%">
-<col style="width: 28%">
+<col style="width: 11%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 22%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -224,6 +229,7 @@ ul.task-list li input[type="checkbox"] {
 <th>Stata</th>
 <th>Python</th>
 <th>R</th>
+<th>Julia</th>
 </tr>
 </thead>
 <tbody>
@@ -232,18 +238,21 @@ ul.task-list li input[type="checkbox"] {
 <td>Do not use <code>cd</code> to change directories within scripts. Launch Stata from the project root (e.g., open <code>main.do</code> in the root or use a Stata project file).</td>
 <td>Do not use <code>os.chdir()</code>. Run code from the project root (e.g., <code>uv run python main.py</code> or <code>runpy.run_path()</code>), with all paths relative to the root.</td>
 <td>Do not use <code>setwd()</code>. Run R from the project root (e.g., open the folder directly in RStudio, Positron, or VS Code).</td>
+<td>Do not use <code>cd()</code>. Run Julia from the project root with the project environment activated (e.g., <code>julia --project=. main.jl</code>).</td>
 </tr>
 <tr class="even">
 <td><strong>File paths &amp; portability</strong></td>
 <td>Use relative paths with forward slashes (<code>/</code>). Avoid backslashes (<code>\</code>), which are Windows-specific.</td>
 <td>Use relative paths with forward slashes (<code>/</code>) or <code>pathlib.Path</code>. Avoid hard-coded absolute paths.</td>
 <td>Use relative paths with forward slashes (<code>/</code>). Do not rely on escaped backslashes (<code>\\</code>).</td>
+<td>Use relative paths with forward slashes (<code>/</code>) or <code>joinpath()</code>. Avoid hard-coded absolute paths.</td>
 </tr>
 <tr class="odd">
 <td><strong>Dependency management</strong></td>
 <td>Document the Stata environment and required packages in <code>setup.do</code> (<code>ado</code>-path included).</td>
 <td>Use reproducible, cross-platform lockfiles (e.g., <code>uv</code>) rather than <code>pip freeze</code>-based <code>requirements.txt</code>.</td>
-<td>Use <code>renv.lock</code> to document and restore the R environment.</td>
+<td>Use reproducible lockfiles (e.g., <code>uvr.toml</code> and <code>uvr.lock</code> with <code>uvr</code>) to document and restore the R environment.</td>
+<td>Use <code>Project.toml</code> and <code>Manifest.toml</code> to document and restore the Julia environment.</td>
 </tr>
 </tbody>
 </table>

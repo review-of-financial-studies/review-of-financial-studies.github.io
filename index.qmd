@@ -26,22 +26,28 @@ The fastest way to produce a compliant replication package and to avoid the most
 
 ::: {.grid}
 
-::: {.g-col-12 .g-col-md-4}
+::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
 #### [Stata Template](https://github.com/review-of-financial-studies/template-stata)
 
 Project layout, `setup.do` for environment and `ado` packages, relative forward-slash paths, and a runnable `main.do`.
 :::
 
-::: {.g-col-12 .g-col-md-4}
+::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
 #### [Python Template](https://github.com/review-of-financial-studies/template-python)
 
 `uv`-based cross-platform lockfile, project-root execution via `uv run`, and `pathlib`-friendly relative paths.
 :::
 
-::: {.g-col-12 .g-col-md-4}
+::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
 #### [R Template](https://github.com/review-of-financial-studies/template-r)
 
-`renv.lock` for environment restoration, a project-root workflow (no `setwd()`), and consistent relative paths.
+`uvr`-based lockfile for environment restoration, a project-root workflow (no `setwd()`), and consistent relative paths.
+:::
+
+::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
+#### [Julia Template](https://github.com/review-of-financial-studies/template-julia)
+
+`Project.toml` and `Manifest.toml` via `Pkg`, project-root execution via `julia --project=.`, and `joinpath()`-friendly relative paths.
 :::
 
 :::
@@ -54,11 +60,11 @@ Beyond these general requirements, the topics summarized below frequently arise 
 
 ::: {.table-scroll}
 
-| Topic | Stata | Python | R |
-|--|----|----|----|
-| **Project execution** | Do not use `cd` to change directories within scripts. Launch Stata from the project root (e.g., open `main.do` in the root or use a Stata project file). | Do not use `os.chdir()`. Run code from the project root (e.g., `uv run python main.py` or `runpy.run_path()`), with all paths relative to the root. | Do not use `setwd()`. Run R from the project root (e.g., open the folder directly in RStudio, Positron, or VS Code). |
-| **File paths & portability** | Use relative paths with forward slashes (`/`). Avoid backslashes (`\`), which are Windows-specific. | Use relative paths with forward slashes (`/`) or `pathlib.Path`. Avoid hard-coded absolute paths. | Use relative paths with forward slashes (`/`). Do not rely on escaped backslashes (`\\`). |
-| **Dependency management** | Document the Stata environment and required packages in `setup.do` (`ado`-path included). | Use reproducible, cross-platform lockfiles (e.g., `uv`) rather than `pip freeze`-based `requirements.txt`. | Use `renv.lock` to document and restore the R environment. |
+| Topic | Stata | Python | R | Julia |
+|--|----|----|----|----|
+| **Project execution** | Do not use `cd` to change directories within scripts. Launch Stata from the project root (e.g., open `main.do` in the root or use a Stata project file). | Do not use `os.chdir()`. Run code from the project root (e.g., `uv run python main.py` or `runpy.run_path()`), with all paths relative to the root. | Do not use `setwd()`. Run R from the project root (e.g., open the folder directly in RStudio, Positron, or VS Code). | Do not use `cd()`. Run Julia from the project root with the project environment activated (e.g., `julia --project=. main.jl`). |
+| **File paths & portability** | Use relative paths with forward slashes (`/`). Avoid backslashes (`\`), which are Windows-specific. | Use relative paths with forward slashes (`/`) or `pathlib.Path`. Avoid hard-coded absolute paths. | Use relative paths with forward slashes (`/`). Do not rely on escaped backslashes (`\\`). | Use relative paths with forward slashes (`/`) or `joinpath()`. Avoid hard-coded absolute paths. | Use relative paths with forward slashes (`/`) or `joinpath()`. Avoid hard-coded absolute paths. |
+| **Dependency management** | Document the Stata environment and required packages in `setup.do` (`ado`-path included). | Use reproducible, cross-platform lockfiles (e.g., `uv`) rather than `pip freeze`-based `requirements.txt`. | Use reproducible lockfiles (e.g., `uvr.toml` and `uvr.lock` with `uvr`) to document and restore the R environment. | Use `Project.toml` and `Manifest.toml` to document and restore the Julia environment. |
 
 :::
 

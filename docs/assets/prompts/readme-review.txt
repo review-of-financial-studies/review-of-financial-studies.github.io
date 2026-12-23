@@ -210,7 +210,7 @@ or
 
 or
 
-> The code was last run using R 4.4.1. The core packages are: `dplyr` (1.1.4), `ggplot2` (4.0.1), and `fixest` (0.13.2). All dependencies and their exact versions are recorded in `renv.lock`.
+> The code was last run using R 4.4.1. The core packages are: `dplyr` (1.1.4), `ggplot2` (4.0.1), and `fixest` (0.13.2). All dependencies and their exact versions are recorded in `uvr.toml` and `uvr.lock`.
 
 *Setup script:*
 
@@ -222,7 +222,7 @@ or
 
 or
 
-> By running `renv::restore()`, the required packages and their versions are installed.
+> By running `uvr sync`, the required packages and their versions are installed.
 
 *Random number generation:*
 
@@ -272,7 +272,7 @@ or
 
 **Questions to check:**
 - Is there a clear main entry point for replication?
-- Is the role of `main.do`, `main.py`, `main.R`, or equivalent clearly explained?
+- Is the role of `main.do`, `main.py`, `main.R`, `main.jl`, or equivalent clearly explained?
 - Are path assumptions explained?
 - Are ordering dependencies clearly described?
 - Are there directories whose scripts must be run sequentially?
