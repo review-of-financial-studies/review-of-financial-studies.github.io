@@ -75,7 +75,12 @@ The data editor will guide you through the process of securely sharing non-publi
 <details>
 <summary>My submission uses **regulatory** or **on-premise data**. What should I do?</summary>
 
-Clearly describe data availability in the README file and provide pseudo-data with the same structure as the original dataset (see our [pseudo-data prompt](pseudo-data.qmd)). Please also check with your data provider or legal team whether you may share log files privately with the data editors for verification.
+Clearly describe data availability in the README file and provide pseudo-data with the same structure as the original dataset (see our [pseudo-data prompt](pseudo-data.qmd)). Please also check with your data provider or legal team whether you may privately share one of the following with the data editors for verification:
+
+- Aggregated analysis data on which part of the code can run
+- Log files showing that you ran the submitted code on the original data
+
+The data editors' report states which results were verified this way and which could not be verified.
 
 </details>
 
@@ -83,6 +88,13 @@ Clearly describe data availability in the README file and provide pseudo-data wi
 <summary>May I include a README that does not conform to the template?</summary>
 
 No. The README template is intended to harmonize practices across journals and make replication packages easier to prepare and use. Replication packages must conform to this standard, and data editors will request revisions until compliance is achieved.
+
+</details>
+
+<details>
+<summary>May I use **AI** to write my README?</summary>
+
+Yes, but you remain responsible for its content. Check it against the [README checklist](readme.qmd): AI-written READMEs often look complete but lack software versions, data sources, or runtimes. Delete any text that does not help a replicator, such as notes to the data editors, logs of your own test runs, lists of changes, and sections that do not apply to your paper.
 
 </details>
 
@@ -100,7 +112,7 @@ If you do not use the RFS Dataverse template, the Dataverse platform may default
 
 No. Replication packages are published **only after approval** by the data editors **and online publication of the article**.
 
-During verification, you may update your materials. The final, approved version will be made public once the article is published online and its DOI is available, so that the replication package can link to the published article.
+During the data editor review, you may update your materials. The final, approved version will be made public once the article is published online and its DOI is available, so that the replication package can link to the published article.
 
 </details>
 
@@ -117,6 +129,22 @@ Replication materials are typically distributed under open or permissive license
 <summary>How long should I preserve confidential data after publication?</summary>
 
 While we do not impose an explicit minimum retention period for confidential data, authors are strongly encouraged to preserve such data for at least five years following publication. Authors should describe their data-retention and access arrangements in the paper’s README file, including any legal or contractual constraints on sharing or preservation.
+
+</details>
+
+<details>
+<summary>What are the **most common issues** in replication packages?</summary>
+
+Almost every package needs revisions. The most common requests concern:
+
+- Missing software versions or packages
+- Code that stops with an error
+- Absolute file paths that work only on the authors' machine
+- A missing or inconsistent code license
+- Undocumented data sources
+- Missing code for a table, figure, or input file
+
+To avoid most of them, start from a [project template](index.qmd#start-from-a-project-template), complete the [README checklist](readme.qmd), and run the package from start to finish in a clean environment before you submit.
 
 </details>
 
@@ -142,16 +170,38 @@ Contact the data editors as soon as possible and explain the reason for the dela
 </details>
 
 <details>
+<summary>How **long** does the data editor review take?</summary>
+
+In the first year, the median time was about two months from onboarding to the data editors' report, and just under four weeks from receipt of the package. Authors held the manuscript for most of this time while preparing and revising their materials, so a complete package is the best way to shorten the review.
+
+</details>
+
+<details>
 <summary>Who verifies that my code runs correctly?</summary>
 
 The data editors are responsible for verification. They will:
 
-- Review whether the documentation accurately describes the computational workflow  
-- Execute the code in a dedicated virtual computing environment  
-- Confirm that the main tables and figures are reproduced  
-- Submit a report to the handling editor  
+- Review whether the package is complete and the README accurately describes the computational workflow
+- Check whether the code does what the manuscript says it does
+- Execute the code in a dedicated virtual computing environment
+- Compare the output with every table and figure in the main text, where data access and computing constraints allow
+- Submit a report to the handling editor that states which results were verified, and how
 
 Authors work collaboratively with data editors throughout this process.
+
+</details>
+
+<details>
+<summary>Do the data editors check whether the **manuscript matches the code**?</summary>
+
+Yes. Most manuscripts receive at least one request about a potential inconsistency. Before you submit, compare the manuscript with the code, in particular:
+
+- Variable definitions, including winsorization and other transformations
+- Sample filters
+- Fixed effects, controls, and the clustering of standard errors
+- Numbers in the text, which should match the tables and the code output
+
+You decide whether to correct the manuscript or the code.
 
 </details>
 
@@ -173,6 +223,8 @@ If discrepancies arise or bugs are fixed, authors may update the replication pac
 <summary>As part of the verification, I was asked to join Nuvolos. Is this a **safe** environment?</summary>
 
 Yes. Nuvolos is a managed platform built on top of Microsoft Azure. Microsoft Azure maintains compliance with and certifications for many standards, including ISO 27001 and SOC 2, and offers resources to help customers meet FERPA requirements.
+
+Each submission has its own private workspace, which the data editors permanently delete after verification, along with any non-public data it contains.
 
 </details>
 
