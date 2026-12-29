@@ -29,7 +29,9 @@ The updated CDSP applies to all submissions **conditionally accepted on or after
 <details>
 <summary>I want to request an **exemption** from the CDSP. What should I do?</summary>
 
-Although authors are encouraged to apply appropriate licenses to limit reuse of their code and/or data, the CDSP allows for exemptions. Requests for full or partial exemptions must be made **at the time of initial submission**.
+Exemptions apply only to **data collected or code written by the authors**. You do not need an exemption for proprietary, licensed, or confidential data.
+
+Before requesting an exemption, consider whether an appropriate [license](license.qmd) would sufficiently limit the reuse of your code and/or data. Requests for full or partial exemptions must be made **at the time of initial submission**.
 
 As outlined in the *Guidelines for Submission*, exemption requests must clearly state:
 
@@ -42,9 +44,9 @@ The handling editor makes the final determination.
 </details>
 
 <details>
-<summary>Do I need to request exemptions for **licensed data** (e.g., CRSP or Compustat)?</summary>
+<summary>Do I need to request exemptions for **proprietary, licensed, or confidential data**?</summary>
 
-No. You should **not** request exemptions for licensed, non-public data. Such data should not be included in the replication package.
+No. You should **not** request exemptions for proprietary, licensed, or confidential data (e.g., CRSP, Compustat). Do not include such data in the replication package. Provide [pseudo-data](pseudo-data.qmd) instead.
 
 </details>
 
@@ -53,46 +55,43 @@ No. You should **not** request exemptions for licensed, non-public data. Such da
 <details>
 <summary>My manuscript was conditionally accepted, but the editor requested further changes. Which version should the replication package reproduce?</summary>
 
-The replication package must reproduce the results of the version that will ultimately be published.  Accordingly, the package should reflect the version you plan to resubmit.
+The replication package must reproduce the results in the version that you will resubmit for the final acceptance decision.
 
-If your results have changed since the conditional acceptance, please provide the final manuscript version to the handling data editor when submitting your replication package.
+Please send the updated manuscript and the corresponding replication package to the data editors first. Most manuscripts change during the data editor review, so wait until it is complete before uploading the manuscript to Editorial Express.
 
 </details>
 
 <details>
-<summary>Should I upload **proprietary data** to the RFS Dataverse?</summary>
+<summary>Should I upload **proprietary, licensed, or regulatory data** to the RFS Dataverse?</summary>
 
-No. Proprietary data should **not** be uploaded to the RFS Dataverse.
+No. Non-public data should **never** be uploaded to the RFS Dataverse.
 
-Your replication package should be prepared for eventual public release and may include:
+Your replication package should be prepared for eventual public release and should include [pseudo-data](pseudo-data.qmd) in place of any non-public data.
 
-- [Pseudo or synthetic data](pseudo-data.qmd)  
-- Detailed instructions enabling replication  
-
-The data editor will guide you through the process of securely sharing proprietary data for verification purposes only.
+The data editor will guide you through the process of securely sharing non-public data for verification purposes only.
 
 </details>
 
 <details>
 <summary>My submission uses **regulatory** or **on-premise data**. What should I do?</summary>
 
-Clearly describe data availability in the README file and provide pseudo-data with the same structure as the original dataset (see our [pseudo-data prompt](pseudo-data.qmd)).
+Clearly describe data availability in the README file and provide pseudo-data with the same structure as the original dataset (see our [pseudo-data prompt](pseudo-data.qmd)). Please also check with your data provider or legal team whether you may share log files privately with the data editors for verification.
 
 </details>
 
 <details>
 <summary>May I include a README that does not conform to the template?</summary>
 
-The standardized README template is intended to harmonize practices across journals and improve the author experience. Replication packages must conform to this standard, and data editors will request revisions until compliance is achieved.
+No. The README template is intended to harmonize practices across journals and make replication packages easier to prepare and use. Replication packages must conform to this standard, and data editors will request revisions until compliance is achieved.
 
 </details>
 
 <details>
 <summary>Why does the RFS Dataverse default to the **MIT license**?</summary>
 
-The MIT license was the most used license by authors. However, alternative licensing options are discussed on the [License](license.qmd) page, and the data editor can assist you in updating the license on the RFS Dataverse after submission.
+The MIT license has been the most common choice among authors. Alternative licenses are discussed on the [License](license.qmd) page, and the data editors can assist you in updating the license on the RFS Dataverse after submission.
 
-If you do not use the RFS Dataverse template, the dataverse platform may default to a different license (e.g., **CC0**). You should update the license to reflect your intended terms of use.
+If you do not use the RFS Dataverse template, the Dataverse platform may default to a different license (e.g., **CC0**). You should update the license to reflect your intended terms of use.
 
 </details>
 
@@ -121,15 +120,15 @@ While we do not impose an explicit minimum retention period for confidential dat
 
 </details>
 
-### During verification
+### During the data editor review
 
 <details>
 <summary>My submission was conditionally accepted. Do I need to resubmit to the editor as well as submit the replication package?</summary>
 
-This depends on the editor’s decision letter:
+Yes, but not at the same time:
 
-1. If further revisions were requested, you must **resubmit the revised manuscript to the editor** and **submit the replication package to the data editors**.
-2. If no further revisions were requested, you only need to **submit the replication package to the data editors**.
+1. **During the data editor review**, submit the replication package via the RFS Dataverse and send the revised manuscript to the data editors by email. Please do not upload the manuscript to Editorial Express yet, as most manuscripts change at this stage.
+2. **After the data editor review**, resubmit the revised manuscript to the editor via Editorial Express, together with a cover letter describing the changes.
 
 The editor makes the final acceptance decision.
 
@@ -149,8 +148,8 @@ The data editors are responsible for verification. They will:
 
 - Review whether the documentation accurately describes the computational workflow  
 - Execute the code in a dedicated virtual computing environment  
-- Confirm that key tables and figures are reproduced  
-- Submit a verification report to the handling editor  
+- Confirm that the main tables and figures are reproduced  
+- Submit a report to the handling editor  
 
 Authors work collaboratively with data editors throughout this process.
 
@@ -159,14 +158,14 @@ Authors work collaboratively with data editors throughout this process.
 <details>
 <summary>What happens if there are **technical issues** during verification?</summary>
 
-If technical issues arise, the data editors will contact you confidentially and request corrections before preparing their final report for the editor.
+If technical issues arise, the data editors will contact you confidentially and request corrections before preparing their report for the editor.
 
 </details>
 
 <details>
 <summary>What if the replication package produces **different results** than those reported in the manuscript?</summary>
 
-If discrepancies arise, authors may update the replication package and consult the handling editor. The editor will determine whether to proceed with or reconsider the original editorial decision.
+If discrepancies arise or bugs are fixed, authors may update the replication package and the manuscript. Once the data editor review is complete, the handling editor will determine whether to proceed with or reconsider the original editorial decision based on the data editor report and the authors' cover letter.
 
 </details>
 
@@ -174,6 +173,7 @@ If discrepancies arise, authors may update the replication package and consult t
 <summary>As part of the verification, I was asked to join Nuvolos. Is this a **safe** environment?</summary>
 
 Yes. Nuvolos is a managed platform built on top of Microsoft Azure. Microsoft Azure maintains compliance with and certifications for many standards, including ISO 27001 and SOC 2, and offers resources to help customers meet FERPA requirements.
+
 </details>
 
 ### After publication
